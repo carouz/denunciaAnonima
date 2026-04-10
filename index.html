@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>denunciaAnonima | Canal de Ética e Cidadania</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo" onclick="showView('home')">denunciaAnonima</a>
+            <div class="fatec-tag">Fatec Itapetininga</div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HOME -->
+        <section id="view-home" class="page-view active">
+            <div class="hero">
+                <div class="container hero-layout">
+                    <div class="hero-content">
+                        <h1>Sigilo absoluto. Resposta imediata.</h1>
+                        <p>Plataforma de alta segurança para denúncias. A sua identidade é protegida por leis de anonimato e sigilo de dados.</p>
+                        <div class="hero-btns">
+                            <button class="btn btn-primary" onclick="scrollToCategories()">Nova Denúncia</button>
+                            <button class="btn btn-outline" onclick="showView('tracking')">Consultar Status</button>
+                        </div>
+                    </div>
+                    <div class="emergency-grid">
+                        <div class="emergency-box"><span>POLÍCIA</span><strong>190</strong></div>
+                        <div class="emergency-box"><span>SAMU</span><strong>192</strong></div>
+                        <div class="emergency-box"><span>MULHER</span><strong>180</strong></div>
+                        <div class="emergency-box"><span>DENÚNCIA</span><strong>181</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <h2 class="section-title" id="categorias-titulo">Canais de Atendimento</h2>
+                <div class="category-grid" id="category-container"></div>
+            </div>
+        </section>
+
+        <!-- FORMULÁRIO -->
+        <section id="view-report" class="page-view">
+            <div class="container">
+                <div class="form-card">
+                    <div class="stepper">
+                        <div class="step-item active" id="step-dot-1"><div class="step-dot"></div><span class="step-label">Tipo</span></div>
+                        <div class="step-item" id="step-dot-2"><div class="step-dot"></div><span class="step-label">Local</span></div>
+                        <div class="step-item" id="step-dot-3"><div class="step-dot"></div><span class="step-label">Relato</span></div>
+                    </div>
+
+                    <div class="form-body">
+                        <form id="report-form" onsubmit="event.preventDefault();">
+                            <div id="step-content-1">
+                                <h2 style="margin-bottom: 12px;">Tipo de ocorrência</h2>
+                                <p style="color: var(--text-muted); margin-bottom: 32px;">Categoria: <strong id="selected-cat-name" style="color: var(--primary);"></strong></p>
+                                <div class="input-group">
+                                    <label>Especifique a denúncia</label>
+                                    <select id="sub-category" class="form-control" required></select>
+                                </div>
+                                <div style="display: flex; justify-content: flex-end; margin-top: 40px;">
+                                    <button type="button" class="btn btn-primary" onclick="nextStep(2)">Próximo Passo</button>
+                                </div>
+                            </div>
+
+                            <div id="step-content-2" class="hidden">
+                                <h2 style="margin-bottom: 32px;">Onde ocorreu?</h2>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                    <div class="input-group"><label>Bairro</label><input type="text" id="bairro" class="form-control" required></div>
+                                    <div class="input-group"><label>Rua</label><input type="text" id="rua" class="form-control" required></div>
+                                </div>
+                                <div class="input-group"><label>Ponto de Referência</label><input type="text" id="referencia" class="form-control"></div>
+                                <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+                                    <button type="button" class="btn btn-outline" onclick="nextStep(1)">Voltar</button>
+                                    <button type="button" class="btn btn-primary" onclick="nextStep(3)">Próximo Passo</button>
+                                </div>
+                            </div>
+
+                            <div id="step-content-3" class="hidden">
+                                <h2 style="margin-bottom: 12px;">Relato e Evidências</h2>
+                                <div class="input-group">
+                                    <label>Descrição detalhada</label>
+                                    <textarea id="descricao" class="form-control" style="height: 120px; resize: none;" required></textarea>
+                                </div>
+                                <div class="input-group">
+                                    <label>Anexar Imagens/Docs</label>
+                                    <div class="upload-area" onclick="document.getElementById('file-input').click()">
+                                        <p>Clique para selecionar ficheiros</p>
+                                        <input type="file" id="file-input" class="hidden" multiple onchange="updateFilePreview()">
+                                        <div id="file-preview" style="margin-top: 10px; color: var(--success); font-size: 0.8rem;"></div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+                                    <button type="button" class="btn btn-outline" onclick="nextStep(2)">Voltar</button>
+                                    <button type="button" class="btn btn-primary" style="background: var(--success);" onclick="finishReport()">Enviar Denúncia</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRACKING -->
+        <section id="view-tracking" class="page-view">
+            <div class="container">
+                <div class="tracking-card">
+                    <h2>Consultar Status</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 40px;">Consulte a evolução do seu protocolo.</p>
+                    <div style="display: flex; gap: 12px; margin-bottom: 40px;">
+                        <input type="text" id="search-input" class="form-control" style="font-family: 'JetBrains Mono';" placeholder="PROT-0000-0000">
+                        <button class="btn btn-primary" onclick="searchProtocol()">Consultar</button>
+                    </div>
+                    <div id="track-result" class="hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUCESSO -->
+        <section id="view-success" class="page-view text-center">
+            <div class="container">
+                <div style="max-width: 600px; margin: 0 auto; background: var(--bg-card); padding: 80px 40px; border-radius: 32px; border: 1px solid var(--border);">
+                    <div style="background: rgba(16, 185, 129, 0.1); color: var(--success); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 32px auto; font-size: 2.5rem;">✓</div>
+                    <h2>Denúncia Registada</h2>
+                    <div class="protocol-display"><span id="display-protocol">---</span></div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="showView('home')">Concluir</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>denunciaAnonima &copy; 2026 | Carol Fatec Itapetininga</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
